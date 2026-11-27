@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的第一张网页</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f3f0e6;
+      color: #263d32;
+      font-family: "DM Sans", "PingFang SC", sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      width: min(100%, 32rem);
+      padding: clamp(24px, 6vw, 48px);
+      border: 1px solid #b8c7b6;
+      border-radius: 16px;
+      background: #fffdf5;
+    }
+    h1 { margin: 0 0 0.5em; font-size: clamp(1.6rem, 5vw, 2.5rem); }
+    p { margin: 0; }
+    #location { margin-top: 2rem; color: #506553; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>我的第一张网页</h1>
+    <!-- 改掉下面这句话，再发布一次，就能练习更新网页。 -->
+    <p>今天，我学会了把一张网页放到网上。</p>
+    <p id="location"></p>
+  </main>
+  <script>
+    const locationNote = document.getElementById('location');
+    if (location.protocol === 'file:') {
+      locationNote.textContent = '你现在打开的是这台设备上的文件。';
+    } else if (['http:', 'https:'].includes(location.protocol)) {
+      locationNote.textContent = '你现在是通过网址访问这张网页的。';
+    }
+  </script>
+</body>
+</html>
